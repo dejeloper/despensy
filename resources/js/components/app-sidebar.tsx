@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { Box, CheckCheck, ClipboardList, Github, LayoutGrid, Scale, ShoppingBasket, Sliders, Store, Tags, Weight } from 'lucide-react';
+import { Box, CheckCheck, ClipboardList, Github, LayoutGrid, NotebookPen, Scale, ShoppingBasket, Sliders, Store, Tags, Utensils, Weight } from 'lucide-react';
 import AppLogo from './app-logo';
 
 function useMainNavItems(): NavItem[] {
@@ -36,6 +36,18 @@ function useMainNavItems(): NavItem[] {
                     title: 'Checklists',
                     href: '/dashboard/checklists',
                     icon: ClipboardList,
+                },
+            ],
+        },
+        {
+            title: 'Diario de comida',
+            href: '/dashboard/food-diary',
+            icon: Utensils,
+            items: [
+                {
+                    title: 'Mi diario',
+                    href: '/dashboard/food-diary',
+                    icon: NotebookPen,
                 },
             ],
         },

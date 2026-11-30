@@ -7,6 +7,7 @@ use App\Http\Controllers\business\CheckoutController;
 use App\Http\Controllers\business\DashboardController;
 use App\Http\Controllers\business\DespensyController;
 use App\Http\Controllers\business\EquivalenceController;
+use App\Http\Controllers\business\FoodEntryController;
 use App\Http\Controllers\business\PlaceController;
 use App\Http\Controllers\business\ProductContainerController;
 use App\Http\Controllers\business\ProductController;
@@ -48,6 +49,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::patch('checklist-items/{item}/mark-bought', [ChecklistItemController::class, 'markBought'])->name('checklist-items.mark-bought');
         Route::patch('checklist-items/{item}/mark-not-bought', [ChecklistItemController::class, 'markNotBought'])->name('checklist-items.mark-not-bought');
+        
+        Route::put('food-diary/day', [FoodEntryController::class, 'updateDay'])->name('food-diary.day.update');
+        Route::resource('food-diary', FoodEntryController::class)->except(['show']);
     });
 });
 

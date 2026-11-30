@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\business\Checklist;
+use App\Models\business\FoodDay;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -53,5 +55,10 @@ class User extends Authenticatable
     public function checklists()
     {
         return $this->hasMany(Checklist::class);
+    }
+
+    public function foodDays()
+    {
+        return $this->hasMany(FoodDay::class);
     }
 }
